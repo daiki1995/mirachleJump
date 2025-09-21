@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>奇跡のジャンプ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- スタート画面 -->
+        <div id="start-screen" class="start-screen">
+            <h1 class="title">奇跡のジャンプ</h1>
+            <p style="font-size: 1.2em; color: #2c3e50; margin-bottom: 20px;">
+                訳のわからないマルバツ問題に10問連続で挑戦！<br>
+                あなたの運を試してみませんか？
+            </p>
+            <button class="start-button" onclick="startGame()">ゲームスタート！</button>
+        </div>
+
+        <!-- ゲーム画面 -->
+        <div id="game-screen" style="display: none;">
+            <h1 class="title">奇跡のジャンプ</h1>
+            <div class="question-counter" id="question-counter">第1問</div>
+            <div class="question" id="question">準備中...</div>
+            
+            <div class="pools-container">
+                <div class="pool pool-o" onclick="selectAnswer(true)">
+                    <div class="pool-label">○</div>
+                    <div class="character" id="character-o">🏃‍♂️</div>
+                </div>
+                <div class="pool pool-x" onclick="selectAnswer(false)">
+                    <div class="pool-label">✕</div>
+                    <div class="character" id="character-x">🏃‍♂️</div>
+                </div>
+            </div>
+            
+            <div class="result" id="result"></div>
+            <button class="next-button" id="next-button" onclick="nextQuestion()">次の問題へ</button>
+        </div>
+
+        <!-- ゲームオーバー画面 -->
+        <div id="game-over-screen" class="game-over-screen">
+            <div class="game-over-text">残念！</div>
+            <p style="font-size: 1.5em; color: #2c3e50;">最終問題で失敗してしまいました...</p>
+            <button class="restart-button show" onclick="restartGame()">もう一度挑戦！</button>
+        </div>
+
+        <!-- グランドクリア画面 -->
+        <div id="grand-clear" class="grand-clear">
+            <div class="grand-clear-text">奇跡達成！</div>
+            <p style="font-size: 2.5em; color: #2c3e50; margin: 20px 0; font-weight: 900; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">10000億円贈呈！</p>
+            <p style="font-size: 2em; color: #2c3e50; margin-top: 20px;">🎉 おめでとうございます！ 🎉</p>
+            <button class="restart-button show" onclick="restartGame()" style="margin-top: 30px;">もう一度挑戦</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
